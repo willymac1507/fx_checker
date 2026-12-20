@@ -1,10 +1,9 @@
 <script lang="ts" setup>
 
 import AppLogoIcon from "@/components/AppLogoIcon.vue";
-import {Vue3Marquee} from "vue3-marquee";
-import TickerItem from "@/components/TickerItem.vue";
+import {Comparison} from "@/types/data";
 
-const comparisons = [
+const comparisons: Comparison[] = [
     {
         comparison: 'usd/jpy',
         diff: 0.04,
@@ -46,24 +45,8 @@ const comparisons = [
         </div>
     </div>
     <div>
-        <div class="flex justify-start max-h-8.5 w-full">
-            <div
-                class="bg-lime-500 text-neutral-900 uppercase text-preset-6 min-w-25.5 py-3 pl-5.5 pr-2 relative">
-                <p
-                    class="absolute left-2 top-3.5 w-1.5 h-1.5 rounded-full bg-neutral-900"></p>
-                live markets
-            </div>
-            <Vue3Marquee class="text-white">
-                <TickerItem v-for="comp in comparisons"
-                            :comparison="comp.comparison"
-                            :diff="comp.diff"
-                            :exchange-rate="comp.exchange"/>
-            </Vue3Marquee>
-        </div>
+
     </div>
 
 </template>
 
-<style scoped>
-
-</style>
