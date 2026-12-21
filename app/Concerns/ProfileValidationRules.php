@@ -19,6 +19,7 @@ trait ProfileValidationRules
         return [
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+            'currency_id' => $this->currencyRules()
         ];
     }
 
@@ -48,5 +49,10 @@ trait ProfileValidationRules
                 ? Rule::unique(User::class)
                 : Rule::unique(User::class)->ignore($userId),
         ];
+    }
+
+    protected function currencyRules(): array
+    {
+        return ['required', 'numeric', 'exists:currencies,id'];
     }
 }

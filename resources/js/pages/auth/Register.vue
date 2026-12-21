@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {Form, Head} from '@inertiajs/vue3';
+import {Form, Head, router} from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -9,9 +9,18 @@ import {Label} from '@/components/ui/label';
 import {Spinner} from '@/components/ui/spinner';
 import {login} from '@/routes';
 import {store} from '@/routes/register';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue
+} from "@/components/ui/select";
+import {onMounted} from "vue";
 
-defineProps<{
+const props = defineProps<{
     passwordRules: string;
+    currencies?: Array<any>
 }>();
 
 defineOptions({
@@ -20,6 +29,15 @@ defineOptions({
         description: 'Enter your details below to create your account',
     },
 });
+
+onMounted(() => {
+    if (!props.currencies) {
+        router.get('/getCurrencies'
+        )
+    }
+})
+
+
 </script>
 
 <template>
@@ -87,6 +105,28 @@ defineOptions({
                     required
                 />
                 <InputError :message="errors.password_confirmation"/>
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="base_currency">Choose initial base currency
+                    (this can be changed at any time)</Label>
+                <Select
+                    id="base_currency"
+                    :tabindex="5"
+                    name="currency_id"
+                    required
+                >
+                    <SelectTrigger class="w-full">
+                        <SelectValue placeholder="Choose base currency"/>
+                    </SelectTrigger>
+                    <SelectContent class="bg-background">
+                        <SelectItem v-for="currency in currencies"
+                                    :key="currency.id" :value="currency.id">
+                            {{ currency.name }}
+                        </SelectItem>
+                    </SelectContent>
+                </Select>
+                <InputError :message="errors.base_currency"/>
             </div>
 
             <Button
