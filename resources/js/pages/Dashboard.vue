@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import {Head, usePage} from '@inertiajs/vue3';
-import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
 import {dashboard} from '@/routes';
 import type {LatestRates} from '@/types/data'
 import TickerTape from "@/components/headers/TickerTape.vue";
+import RateCard from "./RateCard.vue";
 
 interface Props {
     data: LatestRates[]
@@ -39,29 +39,16 @@ defineOptions({
     </div>
 
     <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+        class="flex w-full h-full flex-col gap-10 overflow-x-auto px-4 py-8"
     >
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
+        <div class="w-full flex flex-col gap-4 items-start">
+            <h1 class="text-preset-2 text-neutral-50 uppercase">check the
+                rate</h1>
             <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern/>
+                class="bg-neutral-700 rounded-20 flex flex-col p-4 gap-4 w-full">
+                <RateCard variant="send"/>
+                <RateCard variant="receive"/>
             </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern/>
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern/>
-            </div>
-        </div>
-        <div
-            class="relative min-h-screen flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
-        >
-            <PlaceholderPattern/>
         </div>
     </div>
 </template>
