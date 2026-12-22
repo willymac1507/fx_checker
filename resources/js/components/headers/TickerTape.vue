@@ -16,7 +16,7 @@ defineProps<Props>()
                  class="text-white">
         <TickerItem v-for="comp in data"
                     :comparison="`${comp.base}/${comp.quote}`"
-                    :diff="0"
+                    :diff="comp.diff"
                     :exchange-rate="comp.rate"/>
     </Vue3Marquee>
 </template>

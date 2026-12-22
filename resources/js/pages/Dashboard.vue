@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {Head} from '@inertiajs/vue3';
+import {Head, usePage} from '@inertiajs/vue3';
 import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
 import {dashboard} from '@/routes';
 import type {LatestRates} from '@/types/data'
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const page = usePage()
 
 defineOptions({
     layout: {

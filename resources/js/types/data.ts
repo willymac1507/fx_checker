@@ -2,7 +2,8 @@ export type LatestRates = {
     date: string;
     base: string;
     quote: string;
-    rate: number
+    rate: number;
+    diff: number;
 }
 
 export type Comparison = {

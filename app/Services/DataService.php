@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\Currency;
+use App\Models\Pair;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
@@ -13,31 +15,50 @@ class DataService
     /**
      * @throws ConnectionException
      */
-    public function getDailyData()
+    public function getDailyData($base): ConnectionException|\Exception|array
     {
-        $todaysDate = date('Y-m-d');
+        $todaysDate = Carbon::parse(date('Y-m-d'));
+        $fromDate = Carbon::parse($todaysDate)->subWeek();
 
         try {
-            $todaysData = Http::get('https://api.frankfurter.dev/v2/rates?providers=ecb&base=GBP&from=' . $todaysDate . '&to=' . $todaysDate);
+            $todaysData = Http::get('https://api.frankfurter.dev/v2/rates?providers=ecb&base='.$base.'&from='.$fromDate->toDateString().'&to='.$todaysDate->toDateString());
             if ($todaysData->successful()) {
-                $rates = collect($todaysData->json())->map(fn($item) => [
+                $rates = collect($todaysData->json())->map(fn ($item) => [
                     'date' => $item['date'],
                     'base' => $item['base'],
                     'quote' => $item['quote'],
                     'rate' => $item['rate'],
                     'created_at' => now(),
                     'updated_at' => now(),
-                ])->toArray();
+                ]);
 
-                DB::table('pairs')->insertOrIgnore($rates);
+                DB::table('pairs')->insertOrIgnore($rates->all());
 
-                return $todaysData->json();
+                $ratesWithDiff = $rates->map(function ($item) {
+                    $item['diff'] = $this->getComparison(
+                        $item['base'],
+                        $item['quote'],
+                    );
+
+                    return $item;
+                });
+
+                return $ratesWithDiff->values()->all();
             } else {
                 return [];
             }
         } catch (ConnectionException $e) {
             return $e;
         }
+    }
+
+    public function getComparison($base, $quote): float
+    {
+        $comparisonPairs = Pair::where('base', $base)->where('quote', $quote)
+            ->orderByDesc('date')->limit(2)->get();
+
+        return round((($comparisonPairs[0]['rate'] /
+                    $comparisonPairs[1]['rate']) * 100) - 100, 2);
     }
 
     public function getCurrencies(): Collection
