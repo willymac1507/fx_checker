@@ -43,7 +43,11 @@ class DataService
                     return $item;
                 });
 
-                return $ratesWithDiff->values()->all();
+                $latestDate = $ratesWithDiff->max('date');
+                $latestRates = $ratesWithDiff->where('date', $latestDate)
+                    ->values();
+
+                return $latestRates->toArray();
             } else {
                 return [];
             }

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import TickerItem from "@/components/TickerItem.vue"
 import {Vue3Marquee} from "vue3-marquee";
-import {LatestRates} from "@/types/data";
+import {LatestRate} from "@/types/data";
 
 interface Props {
-    data: LatestRates[]
+    data: LatestRate[]
 }
 
 defineProps<Props>()
